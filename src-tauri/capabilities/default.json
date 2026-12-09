@@ -1,0 +1,6 @@
+{
+  "identifier": "default",
+  "description": "La interfaz solo escucha eventos; los archivos los abre Rust",
+  "windows": ["main"],
+  "permissions": ["core:event:default"]
+}

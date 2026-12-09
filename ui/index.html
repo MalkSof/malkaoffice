@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>MalkaOffice</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="barra">
+    <button id="abrir" class="primario" title="Abrir (Ctrl+O)">Abrir</button>
+    <span id="nombre" class="nombre"></span>
+    <form id="buscador" class="buscador" hidden>
+      <input id="texto-buscar" type="search" placeholder="Buscar en la hoja" aria-label="Buscar en la hoja" title="Ctrl+F" autocomplete="off" spellcheck="false">
+      <button type="button" id="anterior" title="Anterior (Shift+Enter)" aria-label="Resultado anterior">↑</button>
+      <button type="submit" title="Siguiente (Enter)" aria-label="Resultado siguiente">↓</button>
+    </form>
+  </header>
+
+  <div id="aviso" class="aviso" role="alert" hidden>
+    <span id="aviso-texto"></span>
+    <button id="aviso-cerrar" aria-label="Cerrar aviso">×</button>
+  </div>
+
+  <main id="inicio" class="inicio">
+    <h1>MalkaOffice</h1>
+    <p>Arrastrá una planilla a esta ventana o elegila desde tu computadora.</p>
+    <button id="abrir-inicio" class="primario grande">Abrir planilla</button>
+    <p class="formatos">Excel (xlsx, xlsm, xlsb, xls), OpenDocument (ods) y CSV</p>
+  </main>
+
+  <section id="libro" class="libro" hidden>
+    <div class="formula">
+      <output id="posicion" class="posicion" aria-label="Celda seleccionada"></output>
+      <input id="contenido" readonly aria-label="Contenido de la celda">
+    </div>
+    <div class="grilla">
+      <div id="scroll" class="scroll" tabindex="0" role="application" aria-label="Planilla. Usá las flechas para moverte.">
+        <div id="relleno"></div>
+      </div>
+      <canvas id="lienzo"></canvas>
+    </div>
+    <footer class="pie">
+      <div id="hojas" class="hojas" role="tablist" aria-label="Hojas"></div>
+      <div id="resumen" class="resumen"></div>
+      <div class="zoom">
+        <button id="alejar" title="Alejar (Ctrl -)" aria-label="Alejar">−</button>
+        <button id="zoom" title="Volver al 100% (Ctrl 0)">100%</button>
+        <button id="acercar" title="Acercar (Ctrl +)" aria-label="Acercar">+</button>
+      </div>
+    </footer>
+  </section>
+</body>
+</html>
